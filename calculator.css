@@ -541,6 +541,17 @@ body {
     transform: translateY(-2px);
 }
 
+.nav-btn.primary {
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+
+.nav-btn.primary:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
 .nav-btn:disabled {
     cursor: not-allowed;
     opacity: 0.6;
@@ -574,6 +585,22 @@ body {
 .section-counter {
     font-size: 0.9rem;
     color: #666;
+}
+
+.questions-progress {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 10px 20px;
+    background: #f0f4ff;
+    border: 1px solid #c7d2fe;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+#total-questions-counter {
+    font-size: 0.9rem;
+    color: #4f46e5;
+    font-weight: 600;
 }
 
 .progress-bar {
@@ -774,13 +801,43 @@ body {
     color: #444;
 }
 
-.slider-item input[type="number"] {
+.slider-item input[type="range"] {
     width: 100%;
-    padding: 8px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+    height: 6px;
+    border-radius: 3px;
+    background: #e5e7eb;
+    outline: none;
+    -webkit-appearance: none;
+}
+
+.slider-item input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #3b82f6;
+    cursor: pointer;
+    border: 2px solid white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.slider-item input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #3b82f6;
+    cursor: pointer;
+    border: 2px solid white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.slider-value {
+    font-weight: bold;
+    color: #3b82f6;
+    font-size: 1.1rem;
+    min-width: 30px;
     text-align: center;
-    font-size: 1.1em;
 }
 
 .total-score {
@@ -819,5 +876,106 @@ body {
 
 .alert-message.visible {
     display: block;
+}
+
+/* כפתורי שמירה וטעינה */
+.nav-btn.secondary {
+    background: #6b7280;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-btn.secondary:hover {
+    background: #4b5563;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.nav-btn.secondary i {
+    font-size: 0.9rem;
+}
+
+/* עיצוב מיוחד לכפתור טעינה */
+#load-json-btn {
+    background: #059669;
+}
+
+#load-json-btn:hover {
+    background: #047857;
+}
+
+/* עיצוב מיוחד לכפתור שמירה */
+#save-json-btn {
+    background: #7c3aed;
+}
+
+#save-json-btn:hover {
+    background: #6d28d9;
+}
+
+/* עיצוב חלק ניהול הנתונים */
+.data-management {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    padding: 40px;
+    margin-bottom: 40px;
+}
+
+.data-management h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 40px;
+    color: #1f2937;
+}
+
+.data-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.data-feature {
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 25px;
+    transition: all 0.3s ease;
+    background: #f9fafb;
+}
+
+.data-feature:hover {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+}
+
+.data-feature h4 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.25rem;
+    margin-bottom: 15px;
+    color: #1f2937;
+}
+
+.data-feature h4 i.green {
+    color: #10b981;
+}
+
+.data-feature h4 i.purple {
+    color: #8b5cf6;
+}
+
+.data-feature p {
+    color: #6b7280;
+    line-height: 1.6;
 }
 

@@ -148,7 +148,20 @@
                                                 </div>
                                         </div>
                                 </div>
-                                <div class="time-estimate">
+                                <div class="data-management">
+                        <h2>ניהול נתונים</h2>
+                        <div class="data-features">
+                                <div class="data-feature">
+                                        <h4><i class="fas fa-database green"></i> שמירה אוטומטית</h4>
+                                        <p>כל משתמש שמשלים את הסקר - המידע נשמר אוטומטית בשרת לצורך ניתוח נתונים</p>
+                                </div>
+                                <div class="data-feature">
+                                        <h4><i class="fas fa-save purple"></i> שמירת תוצאות JSON</h4>
+                                        <p>כל משתמש יכול לשמור את התוצאה שלו בפורמט JSON ולטעון אותה באותה מידה</p>
+                                </div>
+                        </div>
+                </div>
+                <div class="time-estimate">
                                         <div class="time-header">
                                                 <i class="fas fa-clock"></i>
                                                 <span>זמן מילוי משוער</span>
@@ -164,6 +177,27 @@
                                         התחל את השאלון
                                         <i class="fas fa-calculator"></i>
                                 </button>
+                                <!-- <button id="debug-btn" class="start-button" style="background-color: #ff6b6b; margin-top: 10px;">
+                                        <i class="fas fa-bug"></i>
+                                        מלא כל התשובות ב-7 (דיבוג)
+                                        <i class="fas fa-magic"></i>
+                                </button>
+                                <button id="debug-btn-4" class="start-button" style="background-color: #ffa500; margin-top: 10px;">
+                                        <i class="fas fa-bug"></i>
+                                        מלא כל התשובות ב-4 (דיבוג)
+                                        <i class="fas fa-magic"></i>
+                                </button>
+                                <button id="debug-btn-2" class="start-button" style="background-color: #ff4444; margin-top: 10px;">
+                                        <i class="fas fa-bug"></i>
+                                        מלא כל התשובות ב-2 (דיבוג)
+                                        <i class="fas fa-magic"></i>
+                                </button> -->
+                                <button id="load-json-btn" class="start-button" style="background-color: #28a745; margin-top: 10px;">
+                                        <i class="fas fa-upload"></i>
+                                        טען תוצאות שמורות
+                                        <i class="fas fa-file-import"></i>
+                                </button>
+                                <input type="file" id="json-file-input" accept=".json" style="display: none;">
                                 <p class="disclaimer">שאלון אנונימי • תוצאות מיידיות • חינמי</p>
                         </div>
                 </div>
@@ -190,9 +224,9 @@
                                         <div class="form-fields">
                                                 <div class="form-field">
                                                         <label for="age">גיל:</label>
-                                                        <input type="number" id="age" name="age" min="18" max="99"
+                                                        <input type="number" id="age" name="age" min="18" max="120"
                                                                 required>
-                                                        <p class="field-hint">בטווח 18-99</p>
+                                                        <p class="field-hint">בטווח 18-120</p>
                                                 </div>
                                                 <div class="form-field">
                                                         <label>מגדר:</label>
@@ -257,6 +291,9 @@
                                                 <div class="progress-fill"></div>
                                         </div>
                                         <h1>מדדי הצלחה</h1>
+                                        <div class="questions-progress">
+                                                <span id="total-questions-counter">0 מתוך 0 שאלות נענו בסך הכל</span>
+                                        </div>
                                         <p class="section-description">
                                                 בפרק זה נבקש לתאריך את תפיסתך לגבי הצלחת החלון, תוך התמקדות בהיבטים
                                                 שונים.
@@ -308,37 +345,37 @@
                                                         </div>
                                                 </div>
                                         </div>
-                                        <div class="question-card" data-question="service_level_general">
+                                        <div class="question-card" data-question="customer_service_perception">
                                                 <div class="question-text">באיזו מידה לדעתך הלקוחות תופסים את רמת השירות
                                                         הכללית במלון?</div>
                                                 <div class="rating-scale">
                                                         <div class="rating-options">
                                                                 <label class="rating-option"><input type="radio"
-                                                                                name="service_level_general"
+                                                                                name="customer_service_perception"
                                                                                 value="1"><span
                                                                                 class="rating-number">1</span></label>
                                                                 <label class="rating-option"><input type="radio"
-                                                                                name="service_level_general"
+                                                                                name="customer_service_perception"
                                                                                 value="2"><span
                                                                                 class="rating-number">2</span></label>
                                                                 <label class="rating-option"><input type="radio"
-                                                                                name="service_level_general"
+                                                                                name="customer_service_perception"
                                                                                 value="3"><span
                                                                                 class="rating-number">3</span></label>
                                                                 <label class="rating-option"><input type="radio"
-                                                                                name="service_level_general"
+                                                                                name="customer_service_perception"
                                                                                 value="4"><span
                                                                                 class="rating-number">4</span></label>
                                                                 <label class="rating-option"><input type="radio"
-                                                                                name="service_level_general"
+                                                                                name="customer_service_perception"
                                                                                 value="5"><span
                                                                                 class="rating-number">5</span></label>
                                                                 <label class="rating-option"><input type="radio"
-                                                                                name="service_level_general"
+                                                                                name="customer_service_perception"
                                                                                 value="6"><span
                                                                                 class="rating-number">6</span></label>
                                                                 <label class="rating-option"><input type="radio"
-                                                                                name="service_level_general"
+                                                                                name="customer_service_perception"
                                                                                 value="7"><span
                                                                                 class="rating-number">7</span></label>
                                                         </div>
@@ -746,37 +783,37 @@
                                                         </div>
                                                 </div>
                                         </div>
-                                        <div class="question-card" data-question="local_traditions_response">
+                                        <div class="question-card" data-question="local_community_engagement">
                                                 <div class="question-text">באיזו מידה לדעתך האורחים מגיבים בחיוב ליוזמות
                                                         המלון לקידום מסורות מקומיות?</div>
                                                 <div class="rating-scale">
                                                         <div class="rating-options">
                                                                 <label class="rating-option"><input type="radio"
-                                                                                name="local_traditions_response"
+                                                                                name="local_community_engagement"
                                                                                 value="1"><span
                                                                                 class="rating-number">1</span></label>
                                                                 <label class="rating-option"><input type="radio"
-                                                                                name="local_traditions_response"
+                                                                                name="local_community_engagement"
                                                                                 value="2"><span
                                                                                 class="rating-number">2</span></label>
                                                                 <label class="rating-option"><input type="radio"
-                                                                                name="local_traditions_response"
+                                                                                name="local_community_engagement"
                                                                                 value="3"><span
                                                                                 class="rating-number">3</span></label>
                                                                 <label class="rating-option"><input type="radio"
-                                                                                name="local_traditions_response"
+                                                                                name="local_community_engagement"
                                                                                 value="4"><span
                                                                                 class="rating-number">4</span></label>
                                                                 <label class="rating-option"><input type="radio"
-                                                                                name="local_traditions_response"
+                                                                                name="local_community_engagement"
                                                                                 value="5"><span
                                                                                 class="rating-number">5</span></label>
                                                                 <label class="rating-option"><input type="radio"
-                                                                                name="local_traditions_response"
+                                                                                name="local_community_engagement"
                                                                                 value="6"><span
                                                                                 class="rating-number">6</span></label>
                                                                 <label class="rating-option"><input type="radio"
-                                                                                name="local_traditions_response"
+                                                                                name="local_community_engagement"
                                                                                 value="7"><span
                                                                                 class="rating-number">7</span></label>
                                                         </div>
@@ -986,7 +1023,7 @@
                                         </div>
                                 </div>
                         
-                        <div class="question-card" data-question="facility_design_innovation">
+                        <div class="question-card" data-question="innovation_encouragement">
                                 <div class="question-text">באיזו מידה לדעתך עיצוב חדשני של מתקנים כמו חדר כושר,
                                         ספא ובריכה משפיע על שביעות רצון האורחים?</div>
                                 <div class="rating-scale">
@@ -1218,6 +1255,9 @@
                                         <div class="progress-fill"></div>
                                 </div>
                                 <h1>מדדי ניהול</h1>
+                                <div class="questions-progress">
+                                        <span id="total-questions-counter">0 מתוך 0 שאלות נענו בסך הכל</span>
+                                </div>
                                 <p class="section-description">
                                         לשיטות ניהול עלולה להיות השפעה על שביעות רצון הלקוחות במלון. אנו מבקשים כי
                                         תחשוב/י על הפרמטרים השונים בניהול המלון שלך.
@@ -1572,6 +1612,9 @@
                                         <div class="progress-fill"></div>
                                 </div>
                                 <h1>שאלות נוספות</h1>
+                                <div class="questions-progress">
+                                        <span id="total-questions-counter">0 מתוך 0 שאלות נענו בסך הכל</span>
+                                </div>
                                 <p class="section-description">
                                         שאלות על עיצוב, תמחור ונושאים נוספים
                                 </p>
@@ -1665,32 +1708,32 @@
                                                 </div>
                                         </div>
                                 </div>
-                                <div class="question-card" data-question="price_competitiveness">
+                                <div class="question-card" data-question="price_competitiveness_additional">
                                         <div class="question-text">באיזו מידה לדעתך המחיר של המלון תחרותי יחסית למלונות
                                                 דומים באזור?
                                         </div>
                                         <div class="rating-scale">
                                                 <div class="rating-options">
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="price_competitiveness" value="1"><span
+                                                                        name="price_competitiveness_additional" value="1"><span
                                                                         class="rating-number">1</span></label>
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="price_competitiveness" value="2"><span
+                                                                        name="price_competitiveness_additional" value="2"><span
                                                                         class="rating-number">2</span></label>
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="price_competitiveness" value="3"><span
+                                                                        name="price_competitiveness_additional" value="3"><span
                                                                         class="rating-number">3</span></label>
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="price_competitiveness" value="4"><span
+                                                                        name="price_competitiveness_additional" value="4"><span
                                                                         class="rating-number">4</span></label>
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="price_competitiveness" value="5"><span
+                                                                        name="price_competitiveness_additional" value="5"><span
                                                                         class="rating-number">5</span></label>
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="price_competitiveness" value="6"><span
+                                                                        name="price_competitiveness_additional" value="6"><span
                                                                         class="rating-number">6</span></label>
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="price_competitiveness" value="7"><span
+                                                                        name="price_competitiveness_additional" value="7"><span
                                                                         class="rating-number">7</span></label>
                                                 </div>
                                         </div>
@@ -1724,73 +1767,73 @@
                                                 </div>
                                         </div>
                                 </div>
-                                <div class="question-card" data-question="online_presence_social_media">
+                                <div class="question-card" data-question="online_presence_social_media_additional">
                                         <div class="question-text">באיזו מידה לדעתך למלון יש נוכחות מוצלחת במדיה חברתית?
                                         </div>
                                         <div class="rating-scale">
                                                 <div class="rating-options">
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="online_presence_social_media"
+                                                                        name="online_presence_social_media_additional"
                                                                         value="1"><span
                                                                         class="rating-number">1</span></label>
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="online_presence_social_media"
+                                                                        name="online_presence_social_media_additional"
                                                                         value="2"><span
                                                                         class="rating-number">2</span></label>
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="online_presence_social_media"
+                                                                        name="online_presence_social_media_additional"
                                                                         value="3"><span
                                                                         class="rating-number">3</span></label>
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="online_presence_social_media"
+                                                                        name="online_presence_social_media_additional"
                                                                         value="4"><span
                                                                         class="rating-number">4</span></label>
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="online_presence_social_media"
+                                                                        name="online_presence_social_media_additional"
                                                                         value="5"><span
                                                                         class="rating-number">5</span></label>
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="online_presence_social_media"
+                                                                        name="online_presence_social_media_additional"
                                                                         value="6"><span
                                                                         class="rating-number">6</span></label>
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="online_presence_social_media"
+                                                                        name="online_presence_social_media_additional"
                                                                         value="7"><span
                                                                         class="rating-number">7</span></label>
                                                 </div>
                                         </div>
                                 </div>
-                                <div class="question-card" data-question="local_community_engagement">
+                                <div class="question-card" data-question="local_community_engagement_additional">
                                         <div class="question-text">באיזו מידה לדעתך המלון מעורב ופעיל בקהילה המקומית?
                                         </div>
                                         <div class="rating-scale">
                                                 <div class="rating-options">
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="local_community_engagement"
+                                                                        name="local_community_engagement_additional"
                                                                         value="1"><span
                                                                         class="rating-number">1</span></label>
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="local_community_engagement"
+                                                                        name="local_community_engagement_additional"
                                                                         value="2"><span
                                                                         class="rating-number">2</span></label>
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="local_community_engagement"
+                                                                        name="local_community_engagement_additional"
                                                                         value="3"><span
                                                                         class="rating-number">3</span></label>
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="local_community_engagement"
+                                                                        name="local_community_engagement_additional"
                                                                         value="4"><span
                                                                         class="rating-number">4</span></label>
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="local_community_engagement"
+                                                                        name="local_community_engagement_additional"
                                                                         value="5"><span
                                                                         class="rating-number">5</span></label>
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="local_community_engagement"
+                                                                        name="local_community_engagement_additional"
                                                                         value="6"><span
                                                                         class="rating-number">6</span></label>
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="local_community_engagement"
+                                                                        name="local_community_engagement_additional"
                                                                         value="7"><span
                                                                         class="rating-number">7</span></label>
                                                 </div>
@@ -1821,35 +1864,38 @@
                                         <div class="progress-fill"></div>
                                 </div>
                                 <h1>קיימות</h1>
+                                <div class="questions-progress">
+                                        <span id="total-questions-counter">0 מתוך 0 שאלות נענו בסך הכל</span>
+                                </div>
                                 <p class="section-description">
                                         שאלות על מחזור, תחזוקה ופרמטרים נוספים
                                 </p>
                         </div>
                         <div class="questions-container" id="sustainability-questions">
-                                <div class="question-card" data-question="facility_maintenance">
+                                <div class="question-card" data-question="facility_maintenance_sustainability">
                                         <div class="question-text">באיזו מידה לדעתך מתקני המלון מתוחזקים כהלכה?</div>
                                         <div class="rating-scale">
                                                 <div class="rating-options">
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="facility_maintenance" value="1"><span
+                                                                        name="facility_maintenance_sustainability" value="1"><span
                                                                         class="rating-number">1</span></label>
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="facility_maintenance" value="2"><span
+                                                                        name="facility_maintenance_sustainability" value="2"><span
                                                                         class="rating-number">2</span></label>
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="facility_maintenance" value="3"><span
+                                                                        name="facility_maintenance_sustainability" value="3"><span
                                                                         class="rating-number">3</span></label>
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="facility_maintenance" value="4"><span
+                                                                        name="facility_maintenance_sustainability" value="4"><span
                                                                         class="rating-number">4</span></label>
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="facility_maintenance" value="5"><span
+                                                                        name="facility_maintenance_sustainability" value="5"><span
                                                                         class="rating-number">5</span></label>
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="facility_maintenance" value="6"><span
+                                                                        name="facility_maintenance_sustainability" value="6"><span
                                                                         class="rating-number">6</span></label>
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="facility_maintenance" value="7"><span
+                                                                        name="facility_maintenance_sustainability" value="7"><span
                                                                         class="rating-number">7</span></label>
                                                 </div>
                                         </div>
@@ -1912,31 +1958,31 @@
                                                 </div>
                                         </div>
                                 </div>
-                                <div class="question-card" data-question="waste_management">
+                                <div class="question-card" data-question="waste_management_sustainability">
                                         <div class="question-text">באיזו מידה לדעתך המלון מיישם מדיניות לניהול פסולת
                                                 ומחזור?</div>
                                         <div class="rating-scale">
                                                 <div class="rating-options">
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="waste_management" value="1"><span
+                                                                        name="waste_management_sustainability" value="1"><span
                                                                         class="rating-number">1</span></label>
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="waste_management" value="2"><span
+                                                                        name="waste_management_sustainability" value="2"><span
                                                                         class="rating-number">2</span></label>
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="waste_management" value="3"><span
+                                                                        name="waste_management_sustainability" value="3"><span
                                                                         class="rating-number">3</span></label>
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="waste_management" value="4"><span
+                                                                        name="waste_management_sustainability" value="4"><span
                                                                         class="rating-number">4</span></label>
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="waste_management" value="5"><span
+                                                                        name="waste_management_sustainability" value="5"><span
                                                                         class="rating-number">5</span></label>
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="waste_management" value="6"><span
+                                                                        name="waste_management_sustainability" value="6"><span
                                                                         class="rating-number">6</span></label>
                                                         <label class="rating-option"><input type="radio"
-                                                                        name="waste_management" value="7"><span
+                                                                        name="waste_management_sustainability" value="7"><span
                                                                         class="rating-number">7</span></label>
                                                 </div>
                                         </div>
@@ -1977,59 +2023,65 @@
                                 <div class="sliders-container">
                                         <div class="slider-item">
                                                 <label for="slider-room-size">גודל החדרים</label>
-                                                <input type="number" id="slider-room-size" name="slider-room-size"
-                                                        min="0" value="0" step="1">
+                                                <input type="range" id="slider-room-size" name="slider-room-size"
+                                                        min="0" max="100" value="0" step="1">
+                                                <span class="slider-value">0</span>
                                         </div>
                                         <div class="slider-item">
                                                 <label for="slider-maintenance">ציוד (עד כמה חדש, תקין?)</label>
-                                                <input type="number" id="slider-maintenance" name="slider-maintenance"
-                                                        min="0" value="0" step="1">
+                                                <input type="range" id="slider-maintenance" name="slider-maintenance"
+                                                        min="0" max="100" value="0" step="1">
+                                                <span class="slider-value">0</span>
                                         </div>
                                         <div class="slider-item">
                                                 <label for="slider-sustainability">תכנית וצוות בידור</label>
-                                                <input type="number" id="slider-sustainability"
-                                                        name="slider-sustainability" min="0" value="0" step="1">
+                                                <input type="range" id="slider-sustainability"
+                                                        name="slider-sustainability" min="0" max="100" value="0" step="1">
+                                                <span class="slider-value">0</span>
+                                        </div>
+                                        <div class="slider-item">
+                                                <label for="slider-service-quality">הצוות (אדיבות, מקצועיות, יחס אישי)</label>
+                                                <input type="range" id="slider-service-quality" name="slider-service-quality"
+                                                        min="0" max="100" value="0" step="1">
+                                                <span class="slider-value">0</span>
+                                        </div>
+                                        <div class="slider-item">
+                                                <label for="slider-pool">קיום הבריכה במלון</label>
+                                                <input type="range" id="slider-pool" name="slider-pool" min="0" max="100" value="0"
+                                                        step="1">
+                                                <span class="slider-value">0</span>
+                                        </div>
+                                        <div class="slider-item">
+                                                <label for="slider-parking">כמות מספקת של חניה</label>
+                                                <input type="range" id="slider-parking" name="slider-parking" min="0" max="100" value="0"
+                                                        step="1">
+                                                <span class="slider-value">0</span>
+                                        </div>
+                                        <div class="slider-item">
+                                                <label for="slider-food">רמת האוכל</label>
+                                                <input type="range" id="slider-food" name="slider-food" min="0" max="100" value="0"
+                                                        step="1">
+                                                <span class="slider-value">0</span>
+                                        </div>
+                                        <div class="slider-item">
+                                                <label for="slider-waiting-time">זמן המתנה לשירותי המלון</label>
+                                                <input type="range" id="slider-waiting-time" name="slider-waiting-time" min="0" max="100"
+                                                        value="0" step="1">
+                                                <span class="slider-value">0</span>
+                                        </div>
+                                        <div class="slider-item">
+                                                <label for="slider-atmosphare">אווירה כללית</label>
+                                                <input type="range" id="slider-atmosphare" name="slider-atmosphare" min="0" max="100"
+                                                        value="0" step="1">
+                                                <span class="slider-value">0</span>
+                                        </div>
+                                        <div class="slider-item">
+                                                <label for="slider-cleanliness">ניקיון המלון והחדרים</label>
+                                                <input type="range" id="slider-cleanliness" name="slider-cleanliness" min="0" max="100"
+                                                        value="0" step="1">
+                                                <span class="slider-value">0</span>
                                         </div>
                                 </div>
-                                <div class="slider-item">
-                                        <label for="slider-service-quality">הצוות (אדיבות, מקצועיות, יחס אישי)</label>
-                                        <input type="number" id="slider-service-quality" name="slider-service-quality"
-                                                min="0" value="0" step="1">
-                                </div>
-
-
-                                <div class="slider-item">
-                                        <label for="slider-pool">קיום הבריכה במלון</label>
-                                        <input type="number" id="slider-pool" name="slider-pool" min="0" value="0"
-                                                step="1">
-                                </div>
-                                <div class="slider-item">
-                                        <label for="slider-parking">כמות מספקת של חניה</label>
-                                        <input type="number" id="slider-parking" name="slider-parking" min="0" value="0"
-                                                step="1">
-                                </div>
-                                <div class="slider-item">
-                                        <label for="slider-food">רמת האוכל</label>
-                                        <input type="number" id="slider-food" name="slider-food" min="0" value="0"
-                                                step="1">
-                                </div>
-                                <div class="slider-item">
-                                        <label for="slider-waiting-time">זמן המתנה לשירותי המלון</label>
-                                        <input type="number" id="slider-waiting-time" name="slider-waiting-time" min="0"
-                                                value="0" step="1">
-                                </div>
-                                <div class="slider-item">
-                                        <label for="slider-atmosphare">אווירה כללית</label>
-                                        <input type="number" id="slider-atmosphare" name="slider-atmosphare" min="0"
-                                                value="0" step="1">
-                                </div>
-                                <div class="slider-item">
-                                        <label for="slider-cleanliness">ניקיון המלון והחדרים</label>
-                                        <input type="number" id="slider-cleanliness" name="slider-cleanliness" min="0"
-                                                value="0" step="1">
-                                </div>
-
-
                         </div>
                         <div class="total-score">
                                 <span>סך הכל:</span>
@@ -2070,10 +2122,23 @@
                         <div id="results-content">
                                 <p>התוצאות יוצגו כאן לאחר סיום השאלון.</p>
                         </div>
+                        <div class="nav-container">
+                                <button type="button" class="nav-btn primary" id="export-pdf-btn" style="display: none;">
+                                        <i class="fas fa-file-pdf"></i>
+                                        ייצא לקובץ PDF
+                                </button>
+                                <button type="button" class="nav-btn secondary" id="save-json-btn" style="display: none; margin-right: 10px;">
+                                        <i class="fas fa-save"></i>
+                                        שמור תוצאות (JSON)
+                                </button>
+
+                        </div>
                 </div>
         </div>
 
         </div>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
         <script src="calculator.js"></script>
 </body>
 
